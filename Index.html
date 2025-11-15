@@ -1,0 +1,325 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Influencer — Portfolio & Collaborations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: linear-gradient(135deg,#fff6ef 0%,#f5f7ff 100%);
+      --glass: rgba(255,255,255,0.55);
+      --accent1: #ff5f6d; /* instagram orange */
+      --accent2: #ffc371; /* instagram yellow */
+      --dark: #0b0b0f;
+      --muted:#6b7280;
+      --radius:18px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, Poppins, system-ui, -apple-system, 'Segoe UI', Roboto; color:var(--dark);background:var(--bg1);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}/* Layout */
+.wrap{max-width:var(--maxw);margin:32px auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{width:56px;height:56px;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(10,10,10,0.08)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+nav{display:flex;gap:12px}
+nav a{padding:8px 12px;border-radius:12px;font-weight:600}
+nav a.cta{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:22px}
+.hero-left{padding:24px;background:var(--glass);border-radius:var(--radius);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(15,15,15,0.04)}
+.kicker{font-weight:600;color:var(--muted);letter-spacing:0.08em}
+.hero-title{font-size:clamp(28px,4vw,44px);margin:8px 0 6px}
+.hero-sub{color:var(--muted);line-height:1.5}
+.hero-stats{display:flex;gap:12px;margin-top:18px}
+.stat{background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.45));padding:14px;border-radius:14px;min-width:110px;text-align:center}
+.stat h3{margin:0;font-size:20px}
+.stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.hero-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:10px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white}
+.btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+/* Right card */
+.hero-right{padding:18px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,255,255,0.6));box-shadow:0 14px 40px rgba(15,15,15,0.06)}
+.profile-photo{width:100%;height:320px;border-radius:12px;overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.social-row{display:flex;gap:8px;margin-top:12px}
+
+/* Sections */
+section{margin-top:28px}
+.section-card{padding:18px;border-radius:16px;background:var(--glass);backdrop-filter:blur(6px)}
+
+/* Portfolio grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-item{border-radius:12px;overflow:hidden;min-height:160px;position:relative}
+.grid-item img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Services */
+.services{display:flex;gap:12px;flex-wrap:wrap}
+.service{flex:1;min-width:220px;padding:14px;border-radius:12px;background:white}
+
+/* Testimonials */
+.test-row{display:flex;gap:12px;overflow:auto;padding-bottom:4px}
+.test-card{min-width:240px;padding:12px;border-radius:12px;background:white}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 360px;gap:12px}
+form .row{display:flex;flex-direction:column;margin-bottom:10px}
+input,textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(10,10,10,0.06);font-size:14px}
+.muted{color:var(--muted);font-size:13px}
+
+footer{margin-top:28px;padding:18px;border-radius:12px;background:transparent;display:flex;justify-content:space-between;align-items:center}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr}
+  nav{display:none}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero-right{order:-1}
+  .brand .name{display:none}
+}
+
+/* small utilities */
+.center{text-align:center}
+.muted-center{color:var(--muted);text-align:center}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="avatar"></div>
+        <div>
+          <div style="font-weight:800">Your Name</div>
+          <div class="muted" style="font-size:13px">Instagram Influencer • Fashion & Lifestyle</div>
+        </div>
+      </div><nav>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact" class="cta">Work With Me</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<main class="hero">
+  <div class="hero-left section-card">
+    <div class="kicker">Creator • Visual Storyteller</div>
+    <h1 class="hero-title">Hi — I'm <span style="background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Your Name</span></h1>
+    <p class="hero-sub">I craft scroll-stopping photo and short-form video content for brands in fashion, travel, and lifestyle. I help brands reach engaged audiences with authentic storytelling and measurable results.</p>
+
+    <div class="hero-stats">
+      <div class="stat"><h3 id="followers">50K</h3><p>Followers</p></div>
+      <div class="stat"><h3 id="eng">6.4%</h3><p>Engagement</p></div>
+      <div class="stat"><h3 id="collabs">40+</h3><p>Collaborations</p></div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn primary" onclick="document.getElementById('contact-anchor').scrollIntoView({behavior:'smooth'})">Work With Me</button>
+      <button class="btn ghost" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">View Portfolio</button>
+      <a class="btn" href="#" role="button" onclick="openInstagram()">Follow on Instagram</a>
+    </div>
+
+    <div style="margin-top:16px;color:var(--muted);font-size:13px">Quick pitch: Sponsored posts, reel campaigns, long-term ambassadorships, product launches.</div>
+  </div>
+
+  <aside class="hero-right">
+    <div class="profile-photo"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="profile"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div>
+        <div style="font-weight:700">@yourusername</div>
+        <div class="muted" style="font-size:13px">Fashion • Travel • Lifestyle</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn" onclick="window.open('mailto:you@example.com')">Email</button>
+        <button class="btn" onclick="window.open('https://wa.me/000000000')">WhatsApp</button>
+      </div>
+    </div>
+    <div class="social-row">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">YouTube</a>
+    </div>
+  </aside>
+</main>
+
+<!-- ABOUT -->
+<section id="about" class="section-card">
+  <h2>About Me</h2>
+  <p class="muted">I am a creative content producer with a knack for turning everyday moments into aspirational stories. I specialize in fashion and travel imagery with a focus on conversion-driven captions and on-trend short-form videos.</p>
+  <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <h4>What I Do</h4>
+      <ul>
+        <li>Short-form video campaigns (Reels, TikTok)</li>
+        <li>Instagram feed & stories</li>
+        <li>Product photography</li>
+        <li>Brand strategy & content planning</li>
+      </ul>
+    </div>
+    <div style="flex:1;min-width:220px">
+      <h4>Press & Features</h4>
+      <p class="muted">Featured in local magazines, podcasts, and brand newsletters. (Replace with real logos).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="grid" style="margin-top:12px">
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p1"></div>
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p2"></div>
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p3"></div>
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p4"></div>
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p5"></div>
+    <div class="grid-item"><img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="p6"></div>
+  </div>
+  <div style="text-align:center;margin-top:12px"><button class="btn primary" onclick="loadMore()">Load more</button></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-card">
+  <h2>Services & Packages</h2>
+  <div class="services" style="margin-top:12px">
+    <div class="service">
+      <h4>Basic — Story Push</h4>
+      <p class="muted">1 Instagram story with swipe-up / link (or link in bio). Delivery within 48 hrs.</p>
+      <strong>Price: $50</strong>
+    </div>
+    <div class="service">
+      <h4>Standard — Post + Story</h4>
+      <p class="muted">1 curated feed post + 2 stories. Caption + 2 tags + 7-day pin.</p>
+      <strong>Price: $200</strong>
+    </div>
+    <div class="service">
+      <h4>Premium — Reel Campaign</h4>
+      <p class="muted">1 Reel (15–60s) + 3 stories + usage rights for 30 days.</p>
+      <strong>Price: $600</strong>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="test-row" style="margin-top:12px">
+    <div class="test-card">
+      <strong>Brand A</strong>
+      <p class="muted">"Great results — 2.3x uplift in conversions on launch week."</p>
+    </div>
+    <div class="test-card">
+      <strong>Brand B</strong>
+      <p class="muted">"Professional, fast turnaround and beautiful content."</p>
+    </div>
+    <div class="test-card">
+      <strong>Brand C</strong>
+      <p class="muted">"Highly recommended for lifestyle and fashion launches."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-card">
+  <h2 id="contact-anchor">Work With Me</h2>
+  <div class="contact-grid" style="margin-top:12px">
+    <div>
+      <p class="muted">Fill out the form and I will get back to you within 48 hours. Prefer WhatsApp? Click the button to message directly.</p>
+      <form id="collabForm" onsubmit="submitForm(event)">
+        <div class="row">
+          <label class="muted">Your name</label>
+          <input name="name" required placeholder="Brand / Contact name">
+        </div>
+        <div class="row">
+          <label class="muted">Email</label>
+          <input name="email" type="email" required placeholder="name@company.com">
+        </div>
+        <div class="row">
+          <label class="muted">Company / Brand</label>
+          <input name="company" placeholder="Brand name">
+        </div>
+        <div class="row">
+          <label class="muted">Budget (USD)</label>
+          <input name="budget" placeholder="e.g. 500">
+        </div>
+        <div class="row">
+          <label class="muted">Message</label>
+          <textarea name="message" rows="4" placeholder="Tell me about the campaign"></textarea>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="btn primary" type="submit">Send proposal</button>
+          <button type="button" class="btn ghost" onclick="window.open('https://wa.me/000000000')">Message on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+    <aside style="padding:12px;border-radius:12px;background:linear-gradient(180deg,white, rgba(255,255,255,0.9));height:100%">
+      <h4>Media Kit</h4>
+      <p class="muted">Download a one-page media kit to share with brands (customize the PDF before sending).</p>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn" onclick="downloadKit()">Download kit</button>
+        <button class="btn" onclick="copyProfileLink()">Copy profile link</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="muted">© <span id="year"></span> Your Name — Built for influencers</div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </div>
+</footer>
+
+  </div>  <script>
+    // small interactive behaviors
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    function openInstagram(){
+      window.open('https://www.instagram.com/yourusername','_blank')
+    }
+
+    function loadMore(){
+      alert('Load more — in a real build this would fetch more portfolio items or link to a gallery.');
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        name: f.name.value,
+        email: f.email.value,
+        company: f.company.value,
+        budget: f.budget.value,
+        message: f.message.value
+      };
+      // in production you'd POST to server or to a service like Formspree / Airtable / Google Forms
+      console.log('form data',data);
+      alert('Thanks! Your message has been sent to the inbox (demo). Replace with real endpoint).');
+      f.reset();
+    }
+
+    function downloadKit(){
+      // create a simple demo text PDF (placeholder) — in real site serve an actual PDF
+      const blob = new Blob(["Media kit placeholder - replace with your real PDF"],{type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'media-kit.pdf'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyProfileLink(){
+      navigator.clipboard?.writeText(window.location.href).then(()=>alert('Profile link copied'))
+    }
+  </script></body>
+</html>
